@@ -79,13 +79,15 @@ export const PhoneField = forwardRef<HTMLDivElement, PhoneFieldProps>(function P
             setPickedIso2(picked.iso2);
             onDialSelect(picked.dial);
           }}
-          className={cn(fieldClass, groupFocusClass, 'appearance-none rounded-r-none pr-5 text-transparent')}
+          // Transparent text via -webkit-text-fill-color too: Chrome's autofill forces
+          // the select's colour back on, which painted "India +91" under the flag.
+          className={cn(fieldClass, groupFocusClass, 'appearance-none rounded-r-none pr-5 text-transparent [-webkit-text-fill-color:transparent]')}
         >
           <option value="" disabled hidden>
             {`${UNKNOWN_FLAG} Other`}
           </option>
           {COUNTRIES.map((c) => (
-            <option key={c.iso2} value={c.iso2} className="text-navy-950">
+            <option key={c.iso2} value={c.iso2} className="text-navy-950 [-webkit-text-fill-color:currentColor]">
               {`${c.flag} ${c.name} ${c.dial}`}
             </option>
           ))}

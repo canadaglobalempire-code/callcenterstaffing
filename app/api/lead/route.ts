@@ -84,7 +84,7 @@ const heroFieldsSchema = z.object({
   name: z.string().min(2).max(120),
   email: z.string().email().max(180),
   company: z.string().min(2).max(160),
-  website: z.string().trim().min(1).max(220),
+  website: z.string().trim().max(220).regex(/^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?([\/?#].*)?$/i),
   phone: e164Phone,
   agentCount: z.enum(['1-9', '10-49', '50-199', '200-499', '500+']),
   region: z.enum(['onshore-us', 'nearshore-latam', 'offshore-asia', 'multi-region', 'open']),
@@ -94,7 +94,7 @@ const heroFieldsSchema = z.object({
 const staffingFieldsSchema = z.object({
   name: z.string().min(2).max(120),
   company: z.string().min(2).max(160),
-  website: z.string().trim().min(1).max(220),
+  website: z.string().trim().max(220).regex(/^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?([\/?#].*)?$/i),
   email: z.string().email().max(180),
   phone: e164Phone,
   roleType: z.enum([

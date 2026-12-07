@@ -13,13 +13,14 @@ import { trackLeadSubmission } from '@/lib/analytics';
 import { Recaptcha, type RecaptchaHandle } from './Recaptcha';
 import { PhoneField, DEFAULT_DIAL, isDialCodePrefix, isValidDialCode, isValidNationalNumber, isValidE164, toE164 } from './PhoneField';
 
-// Every field is required so each lead arrives complete. The website accepts
-// any text, so a bare domain, a full URL or "N/A" all satisfy it.
+// Every field is required so each lead arrives complete. The website must be a
+// real address: a bare domain (company.com) or a full URL.
+const WEBSITE_RE = /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?([\/?#].*)?$/i;
 const schema = z.object({
   name: z.string().min(2, 'Enter your name'),
   email: z.string().email('Enter a valid work email'),
   company: z.string().min(2, 'Enter your company').max(160),
-  website: z.string().trim().min(1, 'Enter your website, or N/A'),
+  website: z.string().trim().regex(WEBSITE_RE, 'Enter your company website, e.g. company.com'),
   phoneDial: z.string().refine(isValidDialCode, 'Enter a valid country code, e.g. +44'),
   phone: z
     .string()
@@ -256,7 +257,7 @@ export function HeroQuoteForm() {
                   type="text"
                   {...register('website')}
                   className={cn(fieldClass, errorRing(errors.website))}
-                  placeholder="Website (yourcompany.com or N/A) *"
+                  placeholder="Website (yourcompany.com) *"
                 />
               </Field>
 
