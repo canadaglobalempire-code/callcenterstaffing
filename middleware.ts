@@ -2,8 +2,10 @@ import { NextResponse, type NextRequest } from 'next/server';
 
 // Dead WordPress / theme-demo URLs from the old site: answer 410 Gone so
 // search engines drop them. Real redirects live in next.config.mjs and run first.
+// /60/90, /data and /native-equivalent are junk links from the old prose
+// auto-link bug (fixed in 5a858ba).
 const GONE =
-  /^\/(wp-[^/]*(\/.*)?|xmlrpc\.php|feed(\/.*)?|comments\/feed(\/.*)?|portfolio-item(\/.*)?|\d{4}(\/\d{2}(\/.*)?)?)\/?$/;
+  /^\/(60\/90|data|native-equivalent|wp-[^/]*(\/.*)?|xmlrpc\.php|feed(\/.*)?|comments\/feed(\/.*)?|portfolio-item(\/.*)?|\d{4}(\/\d{2}(\/.*)?)?)\/?$/;
 
 export function middleware(req: NextRequest) {
   if (GONE.test(req.nextUrl.pathname)) {
@@ -17,6 +19,9 @@ export const config = {
     '/:wp(wp-[^/]+)',
     '/:wp(wp-[^/]+)/:path*',
     '/xmlrpc.php',
+    '/60/90',
+    '/data',
+    '/native-equivalent',
     '/feed',
     '/feed/:path*',
     '/comments/feed/:path*',

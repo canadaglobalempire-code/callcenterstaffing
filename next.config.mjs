@@ -82,6 +82,7 @@ const nextConfig = {
       { source: '/home', destination: '/', permanent: true },
       { source: '/category/:slug*', destination: '/blog', permanent: true },
       { source: '/tag/:slug*', destination: '/blog', permanent: true },
+      { source: '/author/:slug*', destination: '/about', permanent: true },
     ];
   },
 };
