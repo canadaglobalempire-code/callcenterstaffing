@@ -476,26 +476,25 @@ function renderInlineLinks(text: string, keyPrefix: string, cited?: Set<string>,
       ? <Link key={`${keyPrefix}-${index}`} href={parts[index + 1]} className="font-semibold text-accent-500 underline decoration-accent-500/30 underline-offset-[3px] hover:decoration-accent-500">{part}</Link>
       : cited ? citeSources(part, cited) : part);
   }
-  const regex = strictLinks ? inlinePathRegex() : /(\/[a-z0-9][a-z0-9\-/]*[a-z0-9])/g;
+  // Only word-start paths whose first segment is a real route become links;
+  // prose like "30/60/90" or "inbound/outbound" stays text (those fragments
+  // were being crawled as /60/90, /outbound etc. and reported as 404s).
+  const regex = inlinePathRegex();
   const parts: ReactNode[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
   let i = 0;
 
   while ((match = regex.exec(text)) !== null) {
-    if (strictLinks && !isSitePath(match[0])) continue;
+    if (!isSitePath(match[0])) continue;
     if (match.index > lastIndex) {
       parts.push(strictLinks ? <ContextualText key={`${keyPrefix}-text-${lastIndex}`} text={text.slice(lastIndex, match.index)} cited={cited} /> : cited ? citeSources(text.slice(lastIndex, match.index), cited) : text.slice(lastIndex, match.index));
     }
 
-    const href = strictLinks ? match[0] : match[1];
+    const href = match[0];
     const key = `${keyPrefix}-link-${i++}`;
     const className = "font-semibold text-accent-500 underline decoration-accent-500/30 underline-offset-[3px] hover:decoration-accent-500";
-    // These slash fragments are ordinary prose, not pages. Keep their visible
-    // styling while removing the false link semantics; do not invent destinations.
-    parts.push(['/native-equivalent', '/data', '/2023', '/offshore', '/outbound'].includes(href)
-      ? <span key={key} className={className}>{href}</span>
-      : <Link key={key} href={href} className={className}>{href}</Link>);
+    parts.push(<Link key={key} href={href} className={className}>{href}</Link>);
     lastIndex = match.index + match[0].length;
   }
 

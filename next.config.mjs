@@ -68,6 +68,20 @@ const nextConfig = {
       { source: '/blog/nearshore-call-center-outsourcing-2026', destination: '/blog/nearshore-call-center-outsourcing', permanent: true },
       { source: '/blog/offshore-call-center-outsourcing-2026', destination: '/blog/offshore-call-center-outsourcing', permanent: true },
       { source: '/blog/outbound-call-center-outsourcing-2026', destination: '/blog/outbound-call-center-outsourcing', permanent: true },
+      // Guides in dashboard-guides.json with their own `path` were also served
+      // at /blog/<slug> (same content, two URLs). Send the copy to the real URL.
+      { source: '/blog/pricing', destination: '/pricing', permanent: true },
+      { source: '/blog/real-estate', destination: '/industries/real-estate', permanent: true },
+      { source: '/blog/omnichannel-customer-support-staffing', destination: '/services/omnichannel-customer-support-staffing', permanent: true },
+      { source: '/blog/talent-sourcing-call-center', destination: '/services/talent-sourcing-call-center', permanent: true },
+      { source: '/blog/lead-generation-agents', destination: '/services/lead-generation-agents', permanent: true },
+      { source: '/blog/liveops-alternatives', destination: '/compare/liveops-alternatives', permanent: true },
+      { source: '/blog/south-carolina', destination: '/locations/south-carolina', permanent: true },
+      { source: '/blog/utah', destination: '/locations/utah', permanent: true },
+      // Old WordPress URLs.
+      { source: '/home', destination: '/', permanent: true },
+      { source: '/category/:slug*', destination: '/blog', permanent: true },
+      { source: '/tag/:slug*', destination: '/blog', permanent: true },
     ];
   },
 };
