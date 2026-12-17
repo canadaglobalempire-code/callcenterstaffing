@@ -29,13 +29,13 @@ const schema = z.object({
     .refine(isValidNationalNumber, 'Enter a valid phone number'),
   roleType: z.enum(
     ['inbound-cs', 'outbound-sales', 'bilingual', 'team-leads', 'qa-wfm', 'multiple'],
-    { errorMap: () => ({ message: 'Select a role type' }) },
+    { message: 'Select a role type' },
   ),
   agentCount: z.enum(['1-9', '10-49', '50-199', '200-499', '500+'], {
-    errorMap: () => ({ message: 'Select how many agents you need' }),
+    message: 'Select how many agents you need',
   }),
   location: z.enum(['onshore-us', 'nearshore-latam', 'offshore-asia', 'multi-region', 'open'], {
-    errorMap: () => ({ message: 'Select a location preference' }),
+    message: 'Select a location preference',
   }),
   notes: z.string().trim().min(2, 'Tell us a little about your needs').max(800),
 }).superRefine((v, ctx) => {

@@ -49,7 +49,8 @@ export function generateStaticParams() {
   ];
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await paramsPromise;
   const region = getRegion(params.slug);
   if (region) {
     const images = socialImages(`Call center staffing in ${region.name}`, region.image);
@@ -102,7 +103,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   return {};
 }
 
-export default function LocationsSlugPage({ params }: { params: { slug: string } }) {
+export default async function LocationsSlugPage({ params: paramsPromise }: { params: Promise<{ slug: string }> }) {
+  const params = await paramsPromise;
   const region = getRegion(params.slug);
   if (region) return <RegionView region={region} />;
 

@@ -34,7 +34,8 @@ export function generateStaticParams() {
   return INSIGHTS.map((i) => ({ slug: i.slug }));
 }
 
-export function generateMetadata({ params }: { params: Params }): Metadata {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<Params> }): Promise<Metadata> {
+  const params = await paramsPromise;
   const insight = getInsight(params.slug);
   if (!insight) return {};
   const images = socialImages(insight.title, insight.heroImage ?? FALLBACK_IMAGE);
@@ -107,7 +108,8 @@ function renderParagraph(text: string, key: number): ReactNode {
   );
 }
 
-export default function InsightPage({ params }: { params: Params }) {
+export default async function InsightPage({ params: paramsPromise }: { params: Promise<Params> }) {
+  const params = await paramsPromise;
   const insight = getInsight(params.slug);
   if (!insight) notFound();
 

@@ -74,7 +74,8 @@ export function generateStaticParams() {
   return INDUSTRIES.map((i) => ({ slug: i.slug }));
 }
 
-export function generateMetadata({ params }: { params: Params }): Metadata {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<Params> }): Promise<Metadata> {
+  const params = await paramsPromise;
   const ind = getIndustry(params.slug);
   if (!ind) return {};
   const images = socialImages(ind.name, INDUSTRY_HERO_IMAGES[ind.slug] ?? ind.heroImage);
@@ -98,7 +99,8 @@ export function generateMetadata({ params }: { params: Params }): Metadata {
   };
 }
 
-export default function IndustryPage({ params }: { params: Params }) {
+export default async function IndustryPage({ params: paramsPromise }: { params: Promise<Params> }) {
+  const params = await paramsPromise;
   const ind = getIndustry(params.slug);
   if (!ind) notFound();
 

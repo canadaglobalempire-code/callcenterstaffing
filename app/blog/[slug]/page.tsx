@@ -57,7 +57,8 @@ export function generateStaticParams() {
   return POSTS.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: { params: Params }): Metadata {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<Params> }): Promise<Metadata> {
+  const params = await paramsPromise;
   const post = getPost(params.slug);
   if (!post) return {};
   const images = socialImages(post.title, post.heroImage ?? FALLBACK_IMAGE);
@@ -1084,7 +1085,8 @@ function InlineCTA() {
   );
 }
 
-export default function BlogPostPage({ params }: { params: Params }) {
+export default async function BlogPostPage({ params: paramsPromise }: { params: Promise<Params> }) {
+  const params = await paramsPromise;
   const post = getPost(params.slug);
   if (!post) notFound();
 

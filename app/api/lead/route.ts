@@ -55,7 +55,7 @@ const baseSchema = z.object({
   renderedAt: z.number().finite(),
   companyWebsite: z.string().max(0).optional(),
   attribution: attributionSchema.optional(),
-  fields: z.record(z.union([z.string(), z.number(), z.boolean()])),
+  fields: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()])),
 });
 
 type Attribution = z.infer<typeof attributionSchema>;

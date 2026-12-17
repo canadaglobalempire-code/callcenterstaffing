@@ -28,10 +28,10 @@ const schema = z.object({
     .min(1, 'Enter your mobile number')
     .refine(isValidNationalNumber, 'Enter a valid phone number'),
   agentCount: z.enum(['1-9', '10-49', '50-199', '200-499', '500+'], {
-    errorMap: () => ({ message: 'Select how many agents you need' }),
+    message: 'Select how many agents you need',
   }),
   region: z.enum(['onshore-us', 'nearshore-latam', 'offshore-asia', 'multi-region', 'open'], {
-    errorMap: () => ({ message: 'Select a region' }),
+    message: 'Select a region',
   }),
 }).superRefine((v, ctx) => {
   // Same rule as app/api/lead: 7-15 digits in total, starting with a known dial code.

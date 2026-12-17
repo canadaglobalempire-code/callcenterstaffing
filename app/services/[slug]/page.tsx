@@ -47,7 +47,8 @@ export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
 }
 
-export function generateMetadata({ params }: { params: Params }): Metadata {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<Params> }): Promise<Metadata> {
+  const params = await paramsPromise;
   const svc = getService(params.slug);
   if (!svc) return {};
   const images = socialImages(svc.name, svc.heroImage);
@@ -71,7 +72,8 @@ export function generateMetadata({ params }: { params: Params }): Metadata {
   };
 }
 
-export default function ServicePage({ params }: { params: Params }) {
+export default async function ServicePage({ params: paramsPromise }: { params: Promise<Params> }) {
+  const params = await paramsPromise;
   const svc = getService(params.slug);
   if (!svc) notFound();
   const introLink = INTRO_LINKS[svc.slug];

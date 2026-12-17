@@ -39,7 +39,8 @@ export function generateStaticParams() {
   return ROLES.map((r) => ({ slug: r.slug }));
 }
 
-export function generateMetadata({ params }: { params: Params }): Metadata {
+export async function generateMetadata({ params: paramsPromise }: { params: Promise<Params> }): Promise<Metadata> {
+  const params = await paramsPromise;
   const role = getRole(params.slug);
   if (!role) return {};
   const images = socialImages(role.name, ROLE_HERO_IMAGES[role.slug]);
@@ -97,7 +98,8 @@ const ROLE_HERO_IMAGES: Record<string, string> = {
   'operations-managers': '/images/agents-office-pair.jpg',
 };
 
-export default function RolePage({ params }: { params: Params }) {
+export default async function RolePage({ params: paramsPromise }: { params: Promise<Params> }) {
+  const params = await paramsPromise;
   const role = getRole(params.slug);
   if (!role) notFound();
 
